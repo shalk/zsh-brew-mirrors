@@ -1,0 +1,25 @@
+README.md
+  283265c6df55bab5 1-119
+zsh-brew-mirrors.plugin.zsh
+  283265c6df55bab5 1-257
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.12",
+  "base_commit_sha": "c8d32af5d7e032d58fa0e1efcfd39ba3885f3fcd",
+  "prompts": {
+    "283265c6df55bab5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e8e4780a-0a2c-4fce-841b-2420dc45bbab",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "shalk(xiao kun) <xshalk@outlook.com>",
+      "messages": [],
+      "total_additions": 381,
+      "total_deletions": 5,
+      "accepted_lines": 376,
+      "overriden_lines": 0
+    }
+  }
+}
