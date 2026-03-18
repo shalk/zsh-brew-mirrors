@@ -2,35 +2,34 @@
 # Compatible with oh-my-zsh, zinit, zplug, and manual sourcing
 
 # ── 1. Constants ──────────────────────────────────────────────────────────────
-# Guard: only declare readonly constants once (re-source safe)
-if (( ! ${+_ZBM_CONFIG_DIR} )); then
-  readonly _ZBM_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh-brew-mirrors"
-  readonly _ZBM_CONFIG_FILE="$_ZBM_CONFIG_DIR/mirror"
-  readonly _ZBM_PROBE_PATH="/api/formula.jws.json"
-  readonly -a _ZBM_MIRROR_NAMES=(tuna ustc aliyun)
-fi
+# Use typeset -g to ensure global scope even when sourced inside a function
+# (oh-my-zsh loads plugins inside _omz_source, a function context)
+(( ${+_ZBM_CONFIG_DIR} ))    || typeset -g  _ZBM_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh-brew-mirrors"
+(( ${+_ZBM_CONFIG_FILE} ))   || typeset -g  _ZBM_CONFIG_FILE="$_ZBM_CONFIG_DIR/mirror"
+(( ${+_ZBM_PROBE_PATH} ))    || typeset -g  _ZBM_PROBE_PATH="/api/formula.jws.json"
+typeset -ga _ZBM_MIRROR_NAMES=(tuna ustc aliyun)
 
 # ── 2. Mirror Data Tables ─────────────────────────────────────────────────────
 
-typeset -A _ZBM_BREW_GIT=(
+typeset -gA _ZBM_BREW_GIT=(
   tuna   "https://mirrors.tuna.tsinghua.edu.cn/brew.git"
   ustc   "https://mirrors.ustc.edu.cn/brew.git"
   aliyun "https://mirrors.aliyun.com/homebrew/brew.git"
 )
 
-typeset -A _ZBM_CORE_GIT=(
+typeset -gA _ZBM_CORE_GIT=(
   tuna   "https://mirrors.tuna.tsinghua.edu.cn/homebrew-core.git"
   ustc   "https://mirrors.ustc.edu.cn/homebrew-core.git"
   aliyun "https://mirrors.aliyun.com/homebrew/homebrew-core.git"
 )
 
-typeset -A _ZBM_BOTTLE_DOMAIN=(
+typeset -gA _ZBM_BOTTLE_DOMAIN=(
   tuna   "https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles"
   ustc   "https://mirrors.ustc.edu.cn/homebrew-bottles"
   aliyun "https://mirrors.aliyun.com/homebrew/homebrew-bottles"
 )
 
-typeset -A _ZBM_API_DOMAIN=(
+typeset -gA _ZBM_API_DOMAIN=(
   tuna   "https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles/api"
   ustc   "https://mirrors.ustc.edu.cn/homebrew-bottles/api"
   aliyun "https://mirrors.aliyun.com/homebrew/homebrew-bottles/api"
